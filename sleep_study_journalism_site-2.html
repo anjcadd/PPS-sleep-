@@ -1,0 +1,420 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@400&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--color-background-primary); }
+
+  .site {
+    font-family: 'Source Serif 4', Georgia, serif;
+    color: var(--color-text-primary);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 0 3rem;
+  }
+
+  .masthead {
+    border-top: 3px solid var(--color-text-primary);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    padding: 1rem 0 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .pub-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .pub-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-align: center;
+    margin-bottom: 0.3rem;
+  }
+
+  .pub-tagline {
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    border-top: 0.5px solid var(--color-border-tertiary);
+    padding-top: 0.5rem;
+    margin-top: 0.4rem;
+  }
+
+  .section-rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 1.2rem 0 1rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    background: var(--color-background-primary);
+    padding-right: 8px;
+  }
+
+  .section-rule::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--color-border-tertiary);
+  }
+
+  .headline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.6rem;
+  }
+
+  .deck {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .byline-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    padding: 0.5rem 0;
+    margin-bottom: 1.4rem;
+  }
+
+  .byline {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .byline strong {
+    color: var(--color-text-primary);
+    font-weight: 400;
+  }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 0.5px solid var(--color-border-tertiary);
+    margin-bottom: 1.8rem;
+  }
+
+  .stat-cell {
+    padding: 1rem 0.75rem;
+    border-right: 0.5px solid var(--color-border-tertiary);
+    text-align: center;
+  }
+
+  .stat-cell:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    line-height: 1.3;
+  }
+
+  .body-text p {
+    font-size: 16px;
+    line-height: 1.75;
+    margin-bottom: 1.1rem;
+    color: var(--color-text-primary);
+    font-weight: 300;
+  }
+
+  .body-text p:first-child::first-letter {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 56px;
+    font-weight: 700;
+    float: left;
+    line-height: 0.85;
+    margin: 4px 8px 0 0;
+    color: var(--color-text-primary);
+  }
+
+  .pull-quote {
+    border-left: 3px solid var(--color-text-primary);
+    padding: 0.5rem 0 0.5rem 1.2rem;
+    margin: 1.8rem 0;
+  }
+
+  .pull-quote p {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+    margin-bottom: 0.4rem;
+  }
+
+  .pull-quote cite {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    font-style: normal;
+  }
+
+  .q-block {
+    margin: 1.6rem 0;
+    padding-bottom: 1.4rem;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .q-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.4rem;
+  }
+
+  .q-question {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.7rem;
+  }
+
+  .q-answer {
+    font-size: 15px;
+    line-height: 1.72;
+    font-weight: 300;
+    color: var(--color-text-primary);
+  }
+
+  .bar-chart { margin: 1.4rem 0; }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .bar-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: var(--color-text-secondary);
+    width: 80px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 18px;
+    background: var(--color-background-secondary);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--color-text-primary);
+    border-radius: 2px;
+  }
+
+  .bar-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--color-text-secondary);
+    width: 38px;
+    flex-shrink: 0;
+  }
+
+  .footer-rule {
+    border: none;
+    border-top: 3px solid var(--color-text-primary);
+    margin: 2.5rem 0 1rem;
+  }
+
+  .footer-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+</style>
+
+<div class="site">
+
+  <div class="masthead">
+    <div class="pub-meta">
+      <span>Saturday, April 25, 2026</span>
+      <span>Student Investigative Journalism</span>
+      <span>Health &amp; Education</span>
+    </div>
+    <div class="pub-name">The Parnassus Press</div>
+    <div class="pub-tagline">Independent student journalism &mdash; Parnassus Preparatory School</div>
+  </div>
+
+  <div class="section-rule"><span class="section-label">Cover Story</span></div>
+
+  <h1 class="headline">Running on Empty: The Sleep Crisis Quietly Draining PPS Students</h1>
+  <p class="deck">By second period, many students are already fighting to keep their eyes open. For most, it is not a single bad night &mdash; it is a pattern repeating every day, worsening with each passing year of high school.</p>
+
+  <div class="byline-row">
+    <div class="byline">By <strong>Anjola Cadmus</strong></div>
+    <div class="byline" style="margin-left:auto;">Student Survey &bull; 64 respondents</div>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat-cell">
+      <div class="stat-num">84%</div>
+      <div class="stat-label">blame homework &amp; studying</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">75%</div>
+      <div class="stat-label">blame phones &amp; social media</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">67%</div>
+      <div class="stat-label">say sleep harms their grades</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">73%</div>
+      <div class="stat-label">get fewer than 7 hrs/night</div>
+    </div>
+  </div>
+
+  <div class="body-text">
+    <p>High school students across all grades are getting far less sleep than experts recommend. Older students face compounding sleep deprivation that researchers say can affect development of the prefrontal cortex &mdash; the part of the brain responsible for impulse control and decision-making. Experts at the University of Queensland suggest teenagers need eight to ten hours of sleep per night, yet academic pressure, extracurricular activities, and device habits are preventing the vast majority of PPS students from reaching that threshold.</p>
+  </div>
+
+  <div class="pull-quote">
+    <p>"I fall asleep in class almost every day and miss out on a lot of learning."</p>
+    <cite>&mdash; Elaina Sakurets, PPS Student</cite>
+  </div>
+
+  <div class="section-rule"><span class="section-label">By the Numbers</span></div>
+
+  <div class="q-block">
+    <div class="q-label">Data Point</div>
+    <div class="q-question">How much sleep are PPS students actually getting?</div>
+    <div class="q-answer">Most PPS students are not reaching the recommended amount. About 31% reported getting six to seven hours per night, 25% said only five to six hours, and just 23% came close with seven to eight hours. Compared to the recommended eight to ten hours, the majority of students are consistently sleep deprived.</div>
+    <div class="bar-chart" style="margin-top:1rem;">
+      <div class="bar-row"><span class="bar-label">5–6 hrs</span><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div><span class="bar-pct">25%</span></div>
+      <div class="bar-row"><span class="bar-label">6–7 hrs</span><div class="bar-track"><div class="bar-fill" style="width:31.3%"></div></div><span class="bar-pct">31%</span></div>
+      <div class="bar-row"><span class="bar-label">7–8 hrs</span><div class="bar-track"><div class="bar-fill" style="width:23.4%"></div></div><span class="bar-pct">23%</span></div>
+      <div class="bar-row"><span class="bar-label">8–9 hrs</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><span class="bar-pct">12%</span></div>
+      <div class="bar-row"><span class="bar-label">9–10 hrs</span><div class="bar-track"><div class="bar-fill" style="width:8.3%"></div></div><span class="bar-pct">8%</span></div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-label">Data Point</div>
+    <div class="q-question">Which grade levels are hit hardest?</div>
+    <div class="q-answer">Survey results show sleep patterns differ across grade levels, with upperclassmen making up a disproportionate share of those reporting the least sleep. Freshmen represented 15.6% of respondents, sophomores 31.3%, juniors 28.1%, and seniors 25%. Even as each grade reports sleep loss, the burden grows as responsibilities accumulate.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-label">Data Point</div>
+    <div class="q-question">Who is most affected?</div>
+    <div class="q-answer">At PPS, the students experiencing the most sleep deprivation are often the most involved. Data shows that 78.1% of sleep-deprived respondents are enrolled in AP or honors classes, 62.5% participate in sports, and 57.8% belong to academic clubs. As schedules grow more demanding, sleep is the first thing pushed aside.</div>
+    <div class="bar-chart" style="margin-top:1rem;">
+      <div class="bar-row"><span class="bar-label">AP/Honors</span><div class="bar-track"><div class="bar-fill" style="width:78.1%"></div></div><span class="bar-pct">78%</span></div>
+      <div class="bar-row"><span class="bar-label">Sports</span><div class="bar-track"><div class="bar-fill" style="width:62.5%"></div></div><span class="bar-pct">63%</span></div>
+      <div class="bar-row"><span class="bar-label">Acad. clubs</span><div class="bar-track"><div class="bar-fill" style="width:57.8%"></div></div><span class="bar-pct">58%</span></div>
+    </div>
+  </div>
+
+  <div class="section-rule"><span class="section-label">Voices from the Hallways</span></div>
+
+  <div class="q-block">
+    <div class="q-label">Impact</div>
+    <div class="q-question">How does lost sleep show up in the classroom?</div>
+    <div class="q-answer">Sleep deprivation shapes daily life at school. About 45% of survey respondents reported feeling "pretty tired" on a daily basis, while 28% described themselves as "extremely tired." Nearly 67% said their sleep has negatively affected their school performance.</div>
+  </div>
+
+  <div class="pull-quote">
+    <p>"I feel sluggish and can't comprehend what we learn in class."</p>
+    <cite>&mdash; Norah Rashid, PPS Student</cite>
+  </div>
+
+  <div class="pull-quote">
+    <p>"Lack of sleep leaves me constantly depressed and irritable."</p>
+    <cite>&mdash; Levi Trainor, PPS Student</cite>
+  </div>
+
+  <div class="q-block">
+    <div class="q-label">Causes</div>
+    <div class="q-question">What is keeping students up at night?</div>
+    <div class="q-answer">Students report academic workload as the single biggest factor. In the survey, 84.4% said homework and studying keeps them up late. Phone and social media usage was a close second at 75%. One student explained: "Students have a lot of homework and studying to do, especially when multiple classes assign things at the same time. Many students also stay up late on their phones watching videos or texting without realizing how much time passes. Stress from school, grades, and personal life also makes it harder to fall asleep even when they try."</div>
+  </div>
+
+  <div class="section-rule"><span class="section-label">System &amp; Structure</span></div>
+
+  <div class="q-block">
+    <div class="q-label">Schedule</div>
+    <div class="q-question">When do PPS students sleep and wake?</div>
+    <div class="q-answer">Most students go to bed late and rise very early. About 54.7% reported going to bed between 11 PM and midnight. When morning comes, 40.6% wake between 5 and 6 AM, and another 35.9% rise between 6 and 7 AM. This schedule leaves almost no room for adequate rest, regardless of how well students manage their time.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-label">Coping</div>
+    <div class="q-question">How do students cope with chronic exhaustion?</div>
+    <div class="q-answer">Many students turn to temporary fixes. Saisha Godke put it plainly: "I drink energy drinks so I feel like it doesn't affect me... but I miss getting enough sleep at night." These short-term solutions only mask the effects of deprivation while the underlying problem continues to build.</div>
+  </div>
+
+  <div class="pull-quote">
+    <p>"Our school system pressures students into learning. We are treated like robots instead of humans."</p>
+    <cite>&mdash; Anonymous PPS Student</cite>
+  </div>
+
+  <div class="section-rule"><span class="section-label">Conclusion</span></div>
+
+  <div class="body-text">
+    <p>Sleep deprivation has become a normalized part of student life at PPS. As academic expectations rise and schedules stay packed, students are left sacrificing the rest their developing brains desperately need. What once seemed like a minor inconvenience is accumulating into something far more serious &mdash; a quiet crisis unfolding one sleepless night at a time.</p>
+  </div>
+
+  <hr class="footer-rule">
+  <div class="footer-text">The Parnassus Press &mdash; Student Investigative Journalism &mdash; Survey data collected from 64 PPS students</div>
+
+</div>
